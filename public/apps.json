@@ -149,12 +149,12 @@
       "offline": false
     },
     {
-      "id": "celestia",
+      "id": "star-select",
       "shelf": "uranai",
-      "name": "CELESTIA",
-      "desc": "生まれた日時の空を 3D の天球で見られます。占星術のサインと、実際の星座のずれも分かります。",
+      "name": "star select",
+      "desc": "3D の天球、星空を音にするアプリ、ホロスコープ、星座パズル。星と暦の4つのアプリをまとめました。",
       "price": "free",
-      "url": "https://tomu-ai963.github.io/celestia/",
+      "url": "https://star-select.tomu-ai.dev",
       "mobile": true,
       "offline": false
     },
