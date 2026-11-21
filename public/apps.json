@@ -119,12 +119,12 @@
       "offline": false
     },
     {
-      "id": "bitane",
+      "id": "tanebiyori",
       "shelf": "biyou",
-      "name": "BITANE（美種）",
+      "name": "種日和（TANEBIYORI）",
       "desc": "限られた予算と時間から、美容と健康の「今月やること」を決めます。",
       "price": "both",
-      "url": "https://bitane.tomu-ai.dev",
+      "url": "https://tanebiyori.tomu-ai.dev",
       "mobile": true,
       "offline": false
     },
