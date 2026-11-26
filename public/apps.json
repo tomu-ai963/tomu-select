@@ -1,6 +1,7 @@
 {
   "shelves": [
     { "id": "kurashi", "title": "暮らし・道具" },
+    { "id": "shigoto", "title": "仕事" },
     { "id": "nougyo", "title": "農業・園芸" },
     { "id": "biyou", "title": "美容・健康" },
     { "id": "uranai", "title": "占い・スピリチュアル" },
@@ -86,6 +87,26 @@
       "price": "free",
       "url": "https://tomu-ai963.github.io/minutes-ai/",
       "mobile": false,
+      "offline": false
+    },
+    {
+      "id": "demenchou",
+      "shelf": "shigoto",
+      "name": "出面帳",
+      "desc": "日雇いの手伝いの出勤日をカレンダーで記録。日当から合計を出して、依頼主に渡す出面帳を印刷・PDF 保存できます。",
+      "price": "free",
+      "url": "https://demenchou.tomu-ai.dev/",
+      "mobile": true,
+      "offline": false
+    },
+    {
+      "id": "kadou",
+      "shelf": "shigoto",
+      "name": "稼働表",
+      "desc": "個人事業主・フリーランス向け。案件ごとの稼働時間と金額（時給・日額・月額の精算幅）を月ごとにまとめ、稼働報告書や CSV にできます。",
+      "price": "free",
+      "url": "https://kadou.tomu-ai.dev/",
+      "mobile": true,
       "offline": false
     },
     {
