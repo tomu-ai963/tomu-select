@@ -110,6 +110,16 @@
       "offline": false
     },
     {
+      "id": "receipt-maker",
+      "shelf": "shigoto",
+      "name": "領収書メーカー",
+      "desc": "宛名・金額・但し書きを入れて、控え付きの領収書を A4 で印刷。消費税の内訳と収入印紙の要否も自動で出します。",
+      "price": "free",
+      "url": "https://receipt.tomu-ai.dev/",
+      "mobile": true,
+      "offline": true
+    },
+    {
       "id": "nougyo-shushi",
       "shelf": "nougyo",
       "name": "農業収支ノート",
