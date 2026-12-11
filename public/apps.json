@@ -55,7 +55,7 @@
       "name": "誕生日メモ",
       "desc": "人とペットの誕生日を書きとめておくメモ。",
       "price": "free",
-      "url": "https://tomu-ai963.github.io/birthday-log/",
+      "url": "https://birthday-log.tomu-ai.dev/",
       "mobile": true,
       "offline": false
     },
