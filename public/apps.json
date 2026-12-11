@@ -241,6 +241,28 @@
       "offline": false
     },
     {
+      "id": "geo-kit",
+      "shelf": "dev",
+      "name": "GEO Kit",
+      "desc": "サイトを AI 検索に読み取ってもらうためのキット。llms.txt や robots.txt などを、設定ファイル 1 つから生成します。",
+      "price": "free",
+      "url": "https://github.com/tomu-ai963/geo-kit",
+      "link": "github",
+      "mobile": false,
+      "offline": false
+    },
+    {
+      "id": "crawl-kit",
+      "shelf": "dev",
+      "name": "Crawl Kit",
+      "desc": "AI クローラーがいつ・どのページを見に来たかを記録する、Cloudflare Workers 用のキット。ダッシュボードで確認できます。",
+      "price": "free",
+      "url": "https://github.com/tomu-ai963/crawl-kit",
+      "link": "github",
+      "mobile": false,
+      "offline": false
+    },
+    {
       "id": "keynest",
       "shelf": "dev",
       "name": "KeyNest",
