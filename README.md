@@ -58,6 +58,7 @@ GitHub のリポジトリは Public のまま、GitHub Pages は Cloudflare で�
 | --- | --- |
 | `shelves` | 棚の `id` と `title`。並び順がそのまま表示順 |
 | `apps` | アプリ。`shelf`（棚の id）・`name`・`desc`・`price`（`free` / `paid` / `both` / `soon`）・`url`（https のみ表示）・`mobile`・`offline`。`link: "github"` のものはボタンが「GitHub で見る」になる |
+| `businessSoon` | `true` の間は、法人向けタブに商品を出さず「準備中」とだけ表示する |
 | `business` | 法人向けタブの商品。`icon`・`name`・`desc`・`fullDesc`・`price`・`per`・`category`・`features`。`url`（任意・https のみ）を書くと詳細に「使ってみる」ボタンが出る |
 
 印の付け方（2026-10-30 時点の基準）:

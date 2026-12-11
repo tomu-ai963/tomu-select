@@ -205,7 +205,11 @@ fetch(DATA_URL)
     const apps = Array.isArray(data.apps) ? data.apps : [];
     PRODUCTS = Array.isArray(data.business) ? data.business : [];
     renderShelves(shelves, apps);
-    renderProducts(productGrid, PRODUCTS);
+    // businessSoon が true の間は、法人向けタブに商品を出さず「準備中」とだけ表示する
+    const soon = data.businessSoon === true;
+    document.getElementById('business-soon').hidden = !soon;
+    document.getElementById('business-note').hidden = soon;
+    renderProducts(productGrid, soon ? [] : PRODUCTS);
     announce(apps.length + '件のアプリを表示しました');
     // 棚へのリンク(#shelf-…)で開かれたときは、描画後にその棚へ移動する
     if (location.hash.startsWith('#shelf-')) scrollToHash();

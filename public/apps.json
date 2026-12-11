@@ -293,6 +293,7 @@
       "offline": false
     }
   ],
+  "businessSoon": true,
   "business": [
     {
       "id": "ap-invoice",
