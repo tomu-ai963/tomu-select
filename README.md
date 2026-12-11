@@ -11,6 +11,7 @@ tomu select — 個人開発者のとむが作ったアプリの棚
 | `public/app.js` | 描画・タブ・詳細表示などのスクリプト |
 | `public/apps.json` | アプリ・棚・法人向け商品の一覧 |
 | `public/assets/window-milkyway.webp` | 窓の画像 |
+| `public/manifest.webmanifest`・`public/icons/` | ホーム画面に追加するための設定（PWA）とアイコン。オフラインには対応しない（Service Worker なし） |
 | `public/_headers` | セキュリティヘッダー（CSP など） |
 | `wrangler.jsonc` | Cloudflare の設定（`public/` を配信するだけの Worker） |
 
