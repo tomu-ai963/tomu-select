@@ -150,26 +150,6 @@
       "offline": false
     },
     {
-      "id": "tomu-mystic",
-      "shelf": "uranai",
-      "name": "とむMYSTIC",
-      "desc": "星読み・数秘術・タロットなど、30本以上の AI 占い。有料プランは準備中です。",
-      "price": "free",
-      "url": "https://tomu-ai963.github.io/tomu-mystic/",
-      "mobile": true,
-      "offline": false
-    },
-    {
-      "id": "oriacle",
-      "shelf": "uranai",
-      "name": "Oriacle",
-      "desc": "占星術・数秘・タロットを、自己理解の道具として捉え直す AI サービス。",
-      "price": "soon",
-      "url": "https://tomu-ai963.github.io/oriacle/",
-      "mobile": true,
-      "offline": false
-    },
-    {
       "id": "star-select",
       "shelf": "uranai",
       "name": "star select",
