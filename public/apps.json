@@ -277,7 +277,7 @@
       "id": "llm-orchestrator",
       "shelf": "dev",
       "name": "LLM Orchestrator",
-      "desc": "Termux から Claude / ChatGPT / Grok に、同じ文脈で質問できる CLI。",
+      "desc": "Claude / ChatGPT / Grok に、同じ文脈で質問できる CLI。",
       "price": "free",
       "url": "https://github.com/tomu-ai963/llm-orchestrator",
       "link": "github",
