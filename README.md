@@ -47,7 +47,7 @@ GitHub のリポジトリは Public のまま、GitHub Pages は Cloudflare で�
 - **ナビゲーション** — スティッキーヘッダー（アプリ / 法人向け / About・制作のご相談は tomu-ai.dev へ）、モバイル幅ではハンバーガーメニュー
 - **タブ** — 「アプリ」と「法人向け」。URL の `#apps` / `#business` と連動し、左右キー・Home / End で切り替えられる（WAI-ARIA Tabs）
 - **アプリの棚** — 目的別の棚ごとにカードを並べる（スマホ幅は1行1アプリの一覧）。カードは頭文字の四角・料金ラベル（無料 / 有料 / 無料＋有料 / 準備中）・名前・ひとこと・印（スマホ向け / オフラインでも動く）・「使ってみる」ボタン。棚へのリンク（`#shelf-<id>`）付き
-- **法人向け** — 法人向けに開発しているプロダクト。カードを押すと詳細（機能・価格）を表示し、「相談する」は tomu-ai.dev の問い合わせへ
+- **法人向け** — 法人向けに開発しているプロダクト。カードを押すと詳細（機能・価格）を表示し、「相談する」は tomu-ai.dev の問い合わせへ。すでに使えるものには「使ってみる」も出す
 - **フッター** — 棚へのリンク（apps.json から生成）と外部リンク
 
 ## apps.json
@@ -58,7 +58,7 @@ GitHub のリポジトリは Public のまま、GitHub Pages は Cloudflare で�
 | --- | --- |
 | `shelves` | 棚の `id` と `title`。並び順がそのまま表示順 |
 | `apps` | アプリ。`shelf`（棚の id）・`name`・`desc`・`price`（`free` / `paid` / `both` / `soon`）・`url`（https のみ表示）・`mobile`・`offline`。`link: "github"` のものはボタンが「GitHub で見る」になる |
-| `business` | 法人向けタブの商品。`icon`・`name`・`desc`・`fullDesc`・`price`・`per`・`category`・`features` |
+| `business` | 法人向けタブの商品。`icon`・`name`・`desc`・`fullDesc`・`price`・`per`・`category`・`features`。`url`（任意・https のみ）を書くと詳細に「使ってみる」ボタンが出る |
 
 印の付け方（2026-10-30 時点の基準）:
 

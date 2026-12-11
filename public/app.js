@@ -11,6 +11,7 @@ const ICONS = {
   search: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.2-4.2"/><path d="M11 8.5v5M8.5 11h5"/></svg>',
   chart: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l4-8 4 5 3-3 5 6"/><path d="M4 21h16"/></svg>',
   board: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18M7 14h4"/></svg>',
+  mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M9 21h6"/></svg>',
   code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/><path d="M13.5 5l-3 14"/></svg>'
 };
 
@@ -301,6 +302,13 @@ function openModal(id, trigger) {
   const feat = document.getElementById('modal-features');
   feat.replaceChildren();
   (Array.isArray(p.features) ? p.features : []).forEach((f) => feat.appendChild(el('li', null, f)));
+
+  // すでに使える商品(url があるもの)だけ「使ってみる」を出す
+  const tryLink = document.getElementById('modal-try');
+  const href = safeUrl(p.url);
+  tryLink.hidden = !href;
+  if (href) tryLink.href = href;
+  else tryLink.removeAttribute('href');
 
   overlay.classList.add('is-open');
   document.body.classList.add('is-modal-open');

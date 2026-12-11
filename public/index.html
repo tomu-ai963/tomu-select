@@ -606,6 +606,8 @@
     border-top: 1px solid var(--hairline);
   }
   .modal-foot .price { font-size: 20px; }
+  .modal-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+  .modal-actions .btn[hidden] { display: none; }
 
   /* ---------- About ---------- */
   .about {
@@ -841,7 +843,10 @@
     <ul class="feature-list" id="modal-features"></ul>
     <div class="modal-foot">
       <span class="price" id="modal-price"></span>
-      <a class="btn" href="https://tomu-ai.dev/#contact" target="_blank" rel="noopener">相談する</a>
+      <div class="modal-actions">
+        <a class="btn btn-outline" id="modal-try" target="_blank" rel="noopener" hidden>使ってみる</a>
+        <a class="btn" href="https://tomu-ai.dev/#contact" target="_blank" rel="noopener">相談する</a>
+      </div>
     </div>
   </div>
 </div>

@@ -80,16 +80,6 @@
       "offline": false
     },
     {
-      "id": "minutes-ai",
-      "shelf": "kurashi",
-      "name": "minutes-ai",
-      "desc": "音声ファイルから議事録を作ります。自分の API キーを使い、議事録はサーバーに残しません。",
-      "price": "free",
-      "url": "https://tomu-ai963.github.io/minutes-ai/",
-      "mobile": false,
-      "offline": false
-    },
-    {
       "id": "demenchou",
       "shelf": "shigoto",
       "name": "出面帳",
@@ -369,6 +359,18 @@
       "per": "買い切り",
       "category": "API連携",
       "features": ["認証・キー管理のベストプラクティス", "レート制御・リトライ実装", "構造化出力のスキーマ設計例", "ストリーミング応答の実装例", "導入サポート(30日)付き"]
+    },
+    {
+      "id": "minutes-ai",
+      "icon": "mic",
+      "name": "minutes-ai",
+      "desc": "音声ファイルから議事録を作ります。自分の API キーを使い、議事録はサーバーに残しません。",
+      "fullDesc": "会議の音声ファイルや、Zoom・Teams などの文字起こしテキストから、決定事項やアクションアイテムまで整理した議事録を作ります。OpenAI と Anthropic の API キーを自分で用意して使う方式で、API の利用料は各社への支払いになります。",
+      "price": "無料",
+      "per": "（API 利用料は別）",
+      "category": "業務自動化",
+      "url": "https://tomu-ai963.github.io/minutes-ai/",
+      "features": ["音声ファイル（mp3 / mp4 / wav / m4a）の文字起こし", "文字起こしテキスト（.txt / .vtt / .srt）からの議事録作成", "決定事項・アクションアイテムの整理", "画面上での編集と Markdown ダウンロード", "Notion / Slack への送信"]
     }
   ]
 }
