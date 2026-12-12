@@ -2,3 +2,5 @@ node_modules/
 .wrangler/
 .dev.vars*
 *.bak
+OPS.local.md
+*.local.json
