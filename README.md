@@ -76,6 +76,14 @@ GitHub のリポジトリは Public のまま、GitHub Pages は Cloudflare で�
 - カラー・シャドウは CSS カスタムプロパティでトークン化。ライト / ダーク対応（`prefers-color-scheme` + `data-theme` 属性）
 - `prefers-reduced-motion` 対応（スムーススクロール・シマー・トランジション停止）
 
+## リンク切れチェック
+
+`npm run check`（`scripts/check-links.mjs`）で、`apps.json` の形式（必須の項目・棚の id・`price` の値・`https://`・id の重複・空の棚）と、
+棚と `index.html` に載っているリンクが開けるか（2xx か。失敗したら 3 秒後に 1 回だけやり直す）を確かめる。`--offline` を付けると形式チェックだけ。
+
+GitHub Actions（`.github/workflows/check-links.yml`）で、毎週月曜 9:00（日本時間）と、`main` で `apps.json` / `index.html` を変えたときに動く。
+失敗すると GitHub からメールが届く。Actions のタブから手動でも動かせる。
+
 ## 今後の予定
 
 - 最初は別アドレスで育て、棚が育ったら tomu-ai.dev のトップを tomu select にする（portfolio は About と制作のご相談へ）
