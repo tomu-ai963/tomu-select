@@ -87,6 +87,10 @@ function renderAppCard(app) {
   const body = el('div', 'app-body');
   body.appendChild(el('h3', 'app-name', app.name));
   body.appendChild(el('p', 'app-desc', app.desc));
+  // 有料・無料＋有料のアプリは、実際の金額を説明の下に出す
+  if ((price === 'paid' || price === 'both') && typeof app.fee === 'string' && app.fee) {
+    body.appendChild(el('p', 'app-fee', app.fee));
+  }
   card.appendChild(body);
 
   // 印とボタンは1つの箱にまとめる(パソコン幅は縦に積み、スマホ幅は横に並べる)

@@ -47,6 +47,10 @@ for (const [i, a] of (data.apps ?? []).entries()) {
   if (!shelfIds.has(a.shelf)) fail(`${at}: shelf「${a.shelf}」は shelves にありません`);
   usedShelves.add(a.shelf);
   if (!PRICES.has(a.price)) fail(`${at}: price「${a.price}」は ${[...PRICES].join(' / ')} のどれかにしてください`);
+  if ((a.price === 'paid' || a.price === 'both') && (typeof a.fee !== 'string' || a.fee.trim() === '')) {
+    fail(`${at}: 有料のアプリには fee（金額の表示）を書いてください`);
+  }
+  if ('fee' in a && a.price !== 'paid' && a.price !== 'both') fail(`${at}: fee は price が paid / both のときだけ書けます`);
   if (typeof a.url === 'string' && !/^https:\/\//.test(a.url)) fail(`${at}: url は https:// で始めてください（画面に出ません）`);
   for (const key of ['mobile', 'offline']) {
     if (key in a && typeof a[key] !== 'boolean') fail(`${at}: ${key} は true / false で書いてください`);
