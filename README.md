@@ -79,7 +79,7 @@ GitHub のリポジトリは Public のまま、GitHub Pages は Cloudflare で�
 ## リンク切れチェック
 
 `npm run check`（`scripts/check-links.mjs`）で、`apps.json` の形式（必須の項目・棚の id・`price` の値・`https://`・id の重複・空の棚）と、
-棚と `index.html` に載っているリンクが開けるか（2xx か。失敗したら 3 秒後に 1 回だけやり直す）を確かめる。`--offline` を付けると形式チェックだけ。
+棚と `index.html` に載っているリンクが開けるか（2xx か。失敗したら 3 秒後に 1 回だけやり直す）を確かめる。X（x.com）は自動のアクセスを 403 で断ることがあるので確かめない。`--offline` を付けると形式チェックだけ。
 
 GitHub Actions（`.github/workflows/check-links.yml`）で、毎週月曜 9:00（日本時間）と、`main` で `apps.json` / `index.html` を変えたときに動く。
 失敗すると GitHub からメールが届く。Actions のタブから手動でも動かせる。

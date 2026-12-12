@@ -9,6 +9,8 @@ const root = new URL('../public/', import.meta.url);
 const offline = process.argv.includes('--offline');
 const PRICES = new Set(['free', 'paid', 'both', 'soon']);
 const TIMEOUT_MS = 20000;
+// 自動のアクセスを 403 で断ることがあるサイト。開けるかの確認はせず、名前だけ出す
+const SKIP_HOSTS = new Set(['x.com', 'twitter.com']);
 
 const errors = [];
 const fail = (msg) => errors.push(msg);
@@ -85,6 +87,12 @@ if (!offline && errors.length === 0) {
   const html = await readFile(new URL('index.html', root), 'utf8');
   for (const [, url] of html.matchAll(/href="(https:\/\/[^"]+)"/g)) {
     if (!targets.has(url)) targets.set(url, 'index.html');
+  }
+  for (const url of [...targets.keys()]) {
+    if (SKIP_HOSTS.has(new URL(url).hostname)) {
+      console.log(`確認しない: ${url}（自動のアクセスを断るサイト）`);
+      targets.delete(url);
+    }
   }
 
   const results = await Promise.all(
