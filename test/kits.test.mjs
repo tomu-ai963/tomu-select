@@ -30,9 +30,9 @@ const wrangler = JSON.parse(
 test("kit の版がそろっている（kit を更新したらここも上げる）", () => {
   assert.equal(geoLib.VERSION, "1.0.0");
   assert.equal(geoWorker.VERSION, "1.0.0");
-  assert.equal(crawlLib.VERSION, "0.4.1");
-  assert.equal(crawlWorker.VERSION, "0.4.1");
-  assert.equal(crawlRanges.VERSION, "0.4.1");
+  assert.equal(crawlLib.VERSION, "0.5.0");
+  assert.equal(crawlWorker.VERSION, "0.5.0");
+  assert.equal(crawlRanges.VERSION, "0.5.0");
 });
 
 test("crawl-ranges.json の形式が正しい（--check）", () => {
