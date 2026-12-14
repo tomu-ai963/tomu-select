@@ -3,7 +3,8 @@
   "private": true,
   "scripts": {
     "dev": "wrangler dev",
-    "check": "node scripts/check-links.mjs"
+    "check": "node scripts/check-links.mjs",
+    "test": "node --test test/"
   },
   "devDependencies": {
     "wrangler": "^4.150.0"

@@ -1,14 +1,37 @@
-// tomu-select: public/ の静的ファイルを配信するだけの Worker（プログラムは持たない）。
+// tomu-select: public/ の静的ファイルを配信する Worker。src/worker.mjs は GEO Kit と Crawl Kit を重ねるだけ。
 // deploy は `npx wrangler deploy`。account_id は書かない（wrangler login のアカウントを使う）
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "tomu-select",
+  "main": "src/worker.mjs",
   "compatibility_date": "2026-10-01",
   // 入口はカスタムドメイン 1 つに絞る（書かないと deploy のたびに workers.dev / Preview URL が既定で有効になる）
   "workers_dev": false,
   "preview_urls": false,
   "routes": [{ "pattern": "tomu-select.tomu-ai.dev", "custom_domain": true }],
   "assets": {
-    "directory": "./public/"
+    "directory": "./public/",
+    // Worker からアセットを返すための binding（src/worker.mjs）
+    "binding": "ASSETS",
+    // アセットに一致したリクエストは Worker を通らない（既定）。トップだけ Worker を通して、
+    // GEO Kit の <head> の注入と Crawl Kit の記録をする。
+    // /robots.txt・/llms.txt・/sitemap.xml・/__crawl・/.env などのスキャンはアセットに無いので、書かなくても Worker に届く。
+    // **public/ に robots.txt などを置くと、そちらが Worker より先に返る**（記録も生成もされなくなる）。
+    // JS・CSS・画像は Worker を通さない（Worker の実行回数を増やさない）
+    "run_worker_first": ["/"]
+  },
+  "d1_databases": [
+    {
+      // Crawl Kit の記録。種日和（tanebiyori）と同じ D1 crawl-log を siteId（crawl.config.json）で分けて共有する。
+      // crawl/migrations は kit の schema.sql と同じ（何度流しても同じ結果）
+      "binding": "CRAWL_DB",
+      "database_name": "crawl-log",
+      "database_id": "f42773ae-ce10-45e3-9007-6605aa274f6d",
+      "migrations_dir": "crawl/migrations"
+    }
+  ],
+  // UTC 21:00 = JST 6:00。crawl.config.json の cron と同じ値（保持期間の削除と Discord のまとめ）
+  "triggers": {
+    "crons": ["0 21 * * *"]
   }
 }

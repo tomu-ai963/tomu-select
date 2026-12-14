@@ -1,0 +1,36 @@
+{
+  "siteUrl": "https://tomu-select.tomu-ai.dev",
+  "name": "tomu select",
+  "tagline": "つくったアプリの棚",
+  "description": "tomu select は、個人開発者のとむが作ったアプリを目的別の棚に並べたページです。暮らしや仕事の道具、農業・園芸、美容・健康、占い、音で遊ぶもの、開発者向けのツールまでをまとめています。無料のものは登録なしでそのまま使え、有料のものはカードに金額を載せています。",
+  "metaDescription": "個人開発者のとむが作ったアプリの棚。暮らしや仕事の道具、農業・園芸、占い、音で遊ぶもの、開発者向けのツールまで、目的ごとに並べています。",
+  "lang": "ja",
+  "ogImage": "/icons/icon-512.png",
+  "author": {
+    "name": "とむ",
+    "url": "https://tomu-ai.dev"
+  },
+  "pages": [
+    {
+      "path": "/",
+      "title": "アプリの棚",
+      "summary": "目的別の棚に並べたアプリの一覧（各アプリへのリンク付き）",
+      "changefreq": "weekly",
+      "priority": 1.0
+    }
+  ],
+  "aiCrawlers": {
+    "allow": [
+      "GPTBot",
+      "OAI-SearchBot",
+      "ChatGPT-User",
+      "ClaudeBot",
+      "Claude-SearchBot",
+      "Claude-User",
+      "PerplexityBot",
+      "Google-Extended",
+      "Applebot-Extended"
+    ],
+    "disallowPaths": []
+  }
+}

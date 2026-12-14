@@ -3,7 +3,7 @@
 tomu select — 個人開発者のとむが作ったアプリの棚
 
 暮らしや仕事の道具、農業・園芸、占い、音で遊ぶもの、開発者向けのツールまで、作ったアプリを目的別の棚に並べるページです。
-ビルドなし。公開するファイルはすべて `public/` にあります。
+ビルドなし。公開するファイルはすべて `public/` にあります。`src/worker.mjs` は、AI 向けの [GEO Kit](https://github.com/tomu-ai963/geo-kit) と [Crawl Kit](https://github.com/tomu-ai963/crawl-kit) を重ねるだけです。
 
 | ファイル | 中身 |
 | --- | --- |
@@ -13,7 +13,11 @@ tomu select — 個人開発者のとむが作ったアプリの棚
 | `public/assets/window-milkyway.webp` | 窓の画像 |
 | `public/manifest.webmanifest`・`public/icons/` | ホーム画面に追加するための設定（PWA）とアイコン。オフラインには対応しない（Service Worker なし） |
 | `public/_headers` | セキュリティヘッダー（CSP など） |
-| `wrangler.jsonc` | Cloudflare の設定（`public/` を配信するだけの Worker） |
+| `wrangler.jsonc` | Cloudflare の設定（`public/` の配信・D1・cron） |
+| `src/worker.mjs` | Worker の入口。静的アセットを GEO Kit と Crawl Kit で包む |
+| `geo/` | GEO Kit。設定は `geo/geo.config.json` だけ（kit の `*.mjs` は編集しない） |
+| `crawl/` | Crawl Kit。設定は `crawl/crawl.config.json` だけ（kit の `*.mjs` は編集しない）。`crawl/migrations/` は D1 のテーブル |
+| `test/` | kit の組み込みのテスト（`npm test`） |
 
 ## デザインのモチーフ
 
@@ -34,6 +38,15 @@ tomu select — 個人開発者のとむが作ったアプリの棚
 ```bash
 npm install
 npm run dev            # wrangler dev → http://localhost:8787
+```
+
+Crawl Kit のダッシュボード（`/__crawl`）をローカルで見るときは、先に D1 のテーブルとパスワードを用意し、ホストを localhost のまま動かす
+（`routes` のカスタムドメインがあると、`wrangler dev` はホストを本番の名前に書き換えるので、ダッシュボードが `https://` へ転送する）。
+
+```bash
+node -e "require('fs').writeFileSync('.dev.vars','CRAWL_TOKEN='+require('crypto').randomBytes(24).toString('base64url')+'\n')"
+npx wrangler d1 migrations apply crawl-log --local
+npx wrangler dev --local-upstream localhost:8787 --test-scheduled
 ```
 
 ## 公開
@@ -75,6 +88,16 @@ GitHub のリポジトリは Public のまま、GitHub Pages は Cloudflare で�
 - 読み込み中はスケルトン、読み込みに失敗したらメッセージを表示する
 - カラー・シャドウは CSS カスタムプロパティでトークン化。ライト / ダーク対応（`prefers-color-scheme` + `data-theme` 属性）
 - `prefers-reduced-motion` 対応（スムーススクロール・シマー・トランジション停止）
+
+## AI 向け（GEO Kit・Crawl Kit）
+
+- **GEO Kit**（`geo/`）: `/robots.txt`・`/llms.txt`・`/sitemap.xml` を返し、トップの `<head>` のタイトル・説明・OGP・JSON-LD を差し替える。
+  文言は `geo/geo.config.json`。llms.txt の Features（JSON-LD の featureList）は、`apps.json` のアプリから `src/worker.mjs` が作る（アプリを足せば自動で載る）
+- **Crawl Kit**（`crawl/`）: AI クローラー・ボットと脆弱性スキャンのアクセスを D1 `crawl-log` に記録し、`/__crawl`（Basic 認証。パスワードは secret の `CRAWL_TOKEN`）に一覧を出す。
+  人のアクセスは記録しない。D1 は種日和と共有し、`siteId`（`tomu-select`）で分ける
+- Worker を通るのはトップ（`run_worker_first: ["/"]`）とアセットに無いパスだけ。JS・CSS・画像はアセットが直接返す
+- `public/` に `robots.txt`・`llms.txt` などを置かない（アセットが先に返り、生成も記録もされなくなる。`npm test` が止める）
+- kit を更新するときは、kit のファイルを丸ごと差し替えて `test/kits.test.mjs` の版を上げる
 
 ## リンク切れチェック
 
