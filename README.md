@@ -3,21 +3,22 @@
 tomu select — 個人開発者のとむが作ったアプリの棚
 
 暮らしや仕事の道具、農業・園芸、占い、音で遊ぶもの、開発者向けのツールまで、作ったアプリを目的別の棚に並べるページです。
-ビルドなし。公開するファイルはすべて `public/` にあります。`src/worker.mjs` は、AI 向けの [GEO Kit](https://github.com/tomu-ai963/geo-kit) と [Crawl Kit](https://github.com/tomu-ai963/crawl-kit) を重ねるだけです。
+ビルドなし。公開するファイルはすべて `public/` にあります。`src/worker.mjs` は、`apps.json` のアプリの一覧をトップの HTML に書き込み、AI 向けの [GEO Kit](https://github.com/tomu-ai963/geo-kit) と [Crawl Kit](https://github.com/tomu-ai963/crawl-kit) を重ねます。
 
 | ファイル | 中身 |
 | --- | --- |
 | `public/index.html` | ページ（スタイルもここ） |
-| `public/app.js` | 描画・タブ・詳細表示などのスクリプト |
+| `public/app.js` | タブ・法人向けの商品と詳細表示・メニューのスクリプト（アプリの棚は描画しない） |
 | `public/apps.json` | アプリ・棚・法人向け商品の一覧 |
 | `public/assets/window-milkyway.webp` | 窓の画像 |
 | `public/manifest.webmanifest`・`public/icons/` | ホーム画面に追加するための設定（PWA）とアイコン。オフラインには対応しない（Service Worker なし） |
 | `public/_headers` | セキュリティヘッダー（CSP など） |
 | `wrangler.jsonc` | Cloudflare の設定（`public/` の配信・D1・cron） |
-| `src/worker.mjs` | Worker の入口。静的アセットを GEO Kit と Crawl Kit で包む |
+| `src/worker.mjs` | Worker の入口。静的アセットを棚の書き込み・GEO Kit・Crawl Kit で包む |
+| `src/shelves.mjs` | `apps.json` から棚の HTML を作り、トップに書き込む |
 | `geo/` | GEO Kit。設定は `geo/geo.config.json` だけ（kit の `*.mjs` は編集しない） |
 | `crawl/` | Crawl Kit。設定は `crawl/crawl.config.json` だけ（kit の `*.mjs` は編集しない）。`crawl/migrations/` は D1 のテーブル |
-| `test/` | kit の組み込みのテスト（`npm test`） |
+| `test/` | 棚の HTML と kit の組み込みのテスト（`npm test`） |
 
 ## デザインのモチーフ
 
@@ -33,7 +34,7 @@ tomu select — 個人開発者のとむが作ったアプリの棚
 
 ## 表示方法
 
-`apps.json` を `fetch` で読み込むため、`index.html` をファイルとして直接開くと一覧が出ません（ブラウザが `file://` からの読み込みを止めるため）。ローカルでは本番と同じ配信（ヘッダー込み）で開きます。
+アプリの一覧は Worker が HTML に書き込むため、`index.html` をファイルとして直接開くと一覧が出ません。ローカルでは本番と同じ配信（ヘッダー込み）で開きます。
 
 ```bash
 npm install
@@ -83,11 +84,13 @@ GitHub のリポジトリは Public のまま、GitHub Pages は Cloudflare で�
 ## 実装メモ
 
 - スクリプトは `app.js` だけ。CSP で、ページ内に直接書いたスクリプトや外部のスクリプトは動かない（`public/_headers`）
-- テキストはすべて `textContent` で入れる。`innerHTML` を使うのは `app.js` 内に定義したアイコンの SVG だけ
+- 棚の HTML は Worker が作る（`src/shelves.mjs`。`apps.json` の文字列はすべてエスケープする）。JavaScript を実行しない検索エンジンや AI のボットにも一覧が届く
+- トップは ETag を返さない（アセットの ETag は `index.html` だけから決まり、`apps.json` だけを変えたときに古い一覧が残るため）
+- `app.js` では、テキストはすべて `textContent` で入れる。`innerHTML` を使うのは `app.js` 内に定義したアイコンの SVG だけ
 - リンク先は `https://` で始まるものだけを出す
-- 読み込み中はスケルトン、読み込みに失敗したらメッセージを表示する
+- 法人向けの商品だけは `app.js` が `apps.json` を読んで描画し、失敗したらメッセージを表示する
 - カラー・シャドウは CSS カスタムプロパティでトークン化。ライト / ダーク対応（`prefers-color-scheme` + `data-theme` 属性）
-- `prefers-reduced-motion` 対応（スムーススクロール・シマー・トランジション停止）
+- `prefers-reduced-motion` 対応（スムーススクロール・トランジション停止）
 
 ## AI 向け（GEO Kit・Crawl Kit）
 

@@ -2,7 +2,8 @@
 
 /* ==================== Data ====================
    アプリ・棚・法人向け商品は apps.json の1か所で管理する。
-   取得中: スケルトン表示 → 取得後: 棚と法人向けグリッドを描画 */
+   アプリの棚は Worker(src/shelves.mjs)が HTML に書き込んで返すので、ここでは描画しない。
+   このスクリプトが apps.json から描画するのは、法人向けの商品だけ */
 const DATA_URL = 'apps.json';
 
 const ICONS = {
@@ -15,15 +16,8 @@ const ICONS = {
   code: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-4 5 4 5M16 7l4 5-4 5"/><path d="M13.5 5l-3 14"/></svg>'
 };
 
-const MARK_ICONS = {
-  mobile: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M11 18h2"/></svg>',
-  offline: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 21h14"/></svg>'
-};
-
-const PRICE_LABELS = { free: '無料', paid: '有料', both: '無料＋有料', soon: '準備中' };
-
 // 外部データがそのまま流れても安全なよう、テキストはすべて textContent で挿入する。
-// innerHTML を使うのはローカル定義の ICONS / MARK_ICONS の値のみ(外部データは鍵としてのみ使用)。
+// innerHTML を使うのはローカル定義の ICONS の値のみ(外部データは鍵としてのみ使用)。
 function el(tag, className, text) {
   const node = document.createElement(tag);
   if (className) node.className = className;
@@ -47,115 +41,6 @@ function safeUrl(url) {
 const statusEl = document.getElementById('grid-status');
 function announce(message) {
   if (statusEl) statusEl.textContent = message;
-}
-
-/* ==================== Apps (shelves) ==================== */
-const shelfList = document.getElementById('shelf-list');
-const shelfNav = document.getElementById('shelf-nav');
-
-function renderAppSkeleton(count = 4) {
-  shelfList.setAttribute('aria-busy', 'true');
-  const grid = el('div', 'app-grid');
-  for (let i = 0; i < count; i++) {
-    const card = el('div', 'app-card skeleton');
-    card.setAttribute('aria-hidden', 'true');
-    ['skel skel-mono', 'skel skel-title', 'skel skel-line', 'skel skel-line short', 'skel skel-cta']
-      .forEach((cls) => card.appendChild(el('div', cls)));
-    grid.appendChild(card);
-  }
-  shelfList.replaceChildren(grid);
-}
-
-function renderMark(kind, label) {
-  const item = el('li');
-  item.innerHTML = MARK_ICONS[kind];
-  item.appendChild(document.createTextNode(label));
-  return item;
-}
-
-function renderAppCard(app) {
-  const card = el('article', 'app-card');
-
-  const top = el('div', 'app-top');
-  const mono = el('span', 'mono', Array.from(app.name)[0] || '');
-  mono.setAttribute('aria-hidden', 'true');
-  top.appendChild(mono);
-  const price = own(PRICE_LABELS, app.price) ? app.price : 'free';
-  top.appendChild(el('span', 'badge badge-' + price, PRICE_LABELS[price]));
-  card.appendChild(top);
-
-  const body = el('div', 'app-body');
-  body.appendChild(el('h3', 'app-name', app.name));
-  body.appendChild(el('p', 'app-desc', app.desc));
-  // 有料・無料＋有料のアプリは、実際の金額を説明の下に出す
-  if ((price === 'paid' || price === 'both') && typeof app.fee === 'string' && app.fee) {
-    body.appendChild(el('p', 'app-fee', app.fee));
-  }
-  card.appendChild(body);
-
-  // 印とボタンは1つの箱にまとめる(パソコン幅は縦に積み、スマホ幅は横に並べる)
-  const foot = el('div', 'app-foot');
-  if (app.mobile || app.offline) {
-    const marks = el('ul', 'marks');
-    marks.setAttribute('aria-label', '特徴');
-    if (app.mobile) marks.appendChild(renderMark('mobile', 'スマホ向け'));
-    if (app.offline) marks.appendChild(renderMark('offline', 'オフラインでも動く'));
-    foot.appendChild(marks);
-  }
-
-  const href = safeUrl(app.url);
-  if (href) {
-    const label = app.link === 'github' ? 'GitHub で見る' : price === 'soon' ? '見てみる' : '使ってみる';
-    const cta = el('a', 'app-cta', label + ' →');
-    cta.href = href;
-    cta.target = '_blank';
-    cta.rel = 'noopener';
-    cta.appendChild(el('span', 'visually-hidden', '（' + app.name + '・新しいタブで開きます）'));
-    foot.appendChild(cta);
-  }
-  card.appendChild(foot);
-  return card;
-}
-
-function renderShelves(shelves, apps) {
-  shelfList.replaceChildren();
-  shelfNav.replaceChildren();
-  const footerLinks = document.getElementById('footer-shelf-links');
-  if (footerLinks) footerLinks.replaceChildren();
-
-  shelves.forEach((shelf) => {
-    const items = apps.filter((app) => app.shelf === shelf.id);
-    if (!items.length) return;
-    const anchor = 'shelf-' + shelf.id;
-
-    const group = el('section', 'shelf-group');
-    group.id = anchor;
-    group.setAttribute('aria-labelledby', anchor + '-title');
-    const head = el('div', 'shelf-head');
-    const title = el('h2', null, shelf.title);
-    title.id = anchor + '-title';
-    head.appendChild(title);
-    head.appendChild(el('span', 'count', items.length + '件'));
-    group.appendChild(head);
-
-    const grid = el('div', 'app-grid');
-    items.forEach((app) => grid.appendChild(renderAppCard(app)));
-    group.appendChild(grid);
-    shelfList.appendChild(group);
-
-    const navLink = el('a', null, shelf.title);
-    navLink.href = '#' + anchor;
-    shelfNav.appendChild(navLink);
-
-    if (footerLinks) {
-      const item = el('li');
-      const link = el('a', null, shelf.title);
-      link.href = '#' + anchor;
-      item.appendChild(link);
-      footerLinks.appendChild(item);
-    }
-  });
-  shelfList.setAttribute('aria-busy', 'false');
 }
 
 /* ==================== Business products ==================== */
@@ -196,33 +81,22 @@ productGrid.addEventListener('click', (e) => {
 });
 
 /* ==================== Load ==================== */
-renderAppSkeleton();
-announce('アプリの一覧を読み込んでいます…');
-
 fetch(DATA_URL)
   .then((res) => {
     if (!res.ok) throw new Error('HTTP ' + res.status);
     return res.json();
   })
   .then((data) => {
-    const shelves = Array.isArray(data.shelves) ? data.shelves : [];
-    const apps = Array.isArray(data.apps) ? data.apps : [];
     PRODUCTS = Array.isArray(data.business) ? data.business : [];
-    renderShelves(shelves, apps);
     // businessSoon が true の間は、法人向けタブに商品を出さず「準備中」とだけ表示する
     const soon = data.businessSoon === true;
     document.getElementById('business-soon').hidden = !soon;
     document.getElementById('business-note').hidden = soon;
     renderProducts(productGrid, soon ? [] : PRODUCTS);
-    announce(apps.length + '件のアプリを表示しました');
-    // 棚へのリンク(#shelf-…)で開かれたときは、描画後にその棚へ移動する
-    if (location.hash.startsWith('#shelf-')) scrollToHash();
   })
   .catch(() => {
-    const message = 'アプリの一覧を読み込めませんでした。ページを再読み込みしてください。';
-    shelfList.replaceChildren(el('p', 'load-error', message));
+    const message = '法人向けの一覧を読み込めませんでした。ページを再読み込みしてください。';
     productGrid.replaceChildren(el('p', 'load-error', message));
-    shelfList.setAttribute('aria-busy', 'false');
     productGrid.setAttribute('aria-busy', 'false');
     announce(message);
   });
